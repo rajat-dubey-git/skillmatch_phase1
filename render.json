@@ -1,0 +1,27 @@
+import os
+import json
+
+# Render deployment configuration
+RENDER_CONFIG = {
+    "name": "skillmatch-api",
+    "runtime": "python-3.11",
+    "buildCommand": "pip install -r backend/requirements.txt && cd backend && python -c 'from app import app, db; app.app_context().push(); db.create_all()'",
+    "startCommand": "gunicorn -w 4 -b 0.0.0.0:$PORT --timeout 120 backend.app:app",
+    "envVars": [
+        {
+            "key": "FLASK_ENV",
+            "value": "production"
+        },
+        {
+            "key": "DEBUG",
+            "value": "False"
+        }
+    ],
+    "disk": {
+        "name": "uploads",
+        "mountPath": "/opt/render/project/instance/uploads",
+        "sizeGB": 1
+    }
+}
+
+print(json.dumps(RENDER_CONFIG, indent=2))
