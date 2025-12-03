@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Button, Form, Tab, Tabs, Table, Badge, Modal } from 'react-bootstrap';
 import axios from 'axios';
 import { useNotify } from '../contexts/NotificationContext';
+import API_BASE_URL from '../api';
 
 const RecruiterDashboard = () => {
   const [jobs, setJobs] = useState([]);
@@ -21,7 +22,7 @@ const RecruiterDashboard = () => {
 
   const fetchJobs = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/recruiter/jobs');
+      const response = await axios.get(`${API_BASE_URL}/recruiter/jobs`);
       setJobs(response.data);
       
       // Fetch applications for each job
@@ -36,7 +37,7 @@ const RecruiterDashboard = () => {
 
   const fetchApplications = async (jobId) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/recruiter/jobs/${jobId}/applications`);
+      const response = await axios.get(`${API_BASE_URL}/recruiter/jobs/${jobId}/applications`);
       setApplications(prev => ({
         ...prev,
         [jobId]: response.data
@@ -48,7 +49,7 @@ const RecruiterDashboard = () => {
 
   const fetchRecommendedCandidates = async (jobId) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/recruiter/jobs/${jobId}/recommended-candidates`);
+      const response = await axios.get(`${API_BASE_URL}/recruiter/jobs/${jobId}/recommended-candidates`);
       setRecommendedCandidates(prev => ({
         ...prev,
         [jobId]: response.data
@@ -63,7 +64,7 @@ const RecruiterDashboard = () => {
     const formData = new FormData(e.target);
     
     try {
-      await axios.post('http://localhost:5000/api/jobs', {
+      await axios.post(`${API_BASE_URL}/jobs`, {
         title: formData.get('title'),
         description: formData.get('description'),
         required_skills: formData.get('required_skills'),
@@ -92,7 +93,7 @@ const RecruiterDashboard = () => {
     if (!editJob) return;
     const formData = new FormData(e.target);
     try {
-      await axios.put(`http://localhost:5000/api/jobs/${editJob.id}`, {
+      await axios.put(`${API_BASE_URL}/jobs/${editJob.id}`, {
         title: formData.get('title'),
         description: formData.get('description'),
         required_skills: formData.get('required_skills'),
@@ -113,7 +114,7 @@ const RecruiterDashboard = () => {
   const handleDeleteJob = async (jobId) => {
     if (!window.confirm('Delete this job?')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/jobs/${jobId}`);
+      await axios.delete(`${API_BASE_URL}/jobs/${jobId}`);
       notify('Job deleted', 'success');
       fetchJobs();
     } catch (error) {
@@ -123,7 +124,7 @@ const RecruiterDashboard = () => {
 
   const updateApplicationStatus = async (applicationId, status) => {
     try {
-      await axios.put(`http://localhost:5000/api/applications/${applicationId}`, {
+      await axios.put(`${API_BASE_URL}/applications/${applicationId}`, {
         status: status
       });
       notify('Application status updated!', 'success');

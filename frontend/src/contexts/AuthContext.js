@@ -3,6 +3,9 @@ import axios from 'axios';
 
 const AuthContext = createContext();
 
+// Get API URL - use same domain in production, localhost in development
+const API_BASE_URL = process.env.REACT_APP_API_URL || '/api';
+
 export const useAuth = () => {
   return useContext(AuthContext);
 };
@@ -25,7 +28,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const response = await axios.post('http://localhost:5000/api/login', {
+      const response = await axios.post(`${API_BASE_URL}/login`, {
         email,
         password
       });
@@ -48,7 +51,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (userData) => {
     try {
-      const response = await axios.post('http://localhost:5000/api/register', userData);
+      const response = await axios.post(`${API_BASE_URL}/register`, userData);
       
       const { access_token, user } = response.data;
       

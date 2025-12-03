@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Table, Tab, Tabs, Badge, Button } from 'react-bootstrap';
 import axios from 'axios';
+import API_BASE_URL from '../api';
 
 // Charts
 import {
@@ -62,7 +63,7 @@ const AdminDashboard = () => {
 
   const fetchStats = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/admin/stats');
+      const response = await axios.get(`${API_BASE_URL}/admin/stats`);
       setStats(response.data);
     } catch (error) {
       console.error('Error fetching stats:', error);
@@ -71,7 +72,7 @@ const AdminDashboard = () => {
 
   const fetchAllUsers = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/admin/users');
+      const response = await axios.get(`${API_BASE_URL}/admin/users`);
       setUsers(response.data);
     } catch (error) {
       console.error('Error fetching users:', error);
@@ -80,7 +81,7 @@ const AdminDashboard = () => {
 
   const fetchAllJobs = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/admin/jobs');
+      const response = await axios.get(`${API_BASE_URL}/admin/jobs`);
       setAllJobs(response.data);
     } catch (error) {
       console.error('Error fetching jobs:', error);
@@ -89,7 +90,7 @@ const AdminDashboard = () => {
 
   const fetchAllApplications = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/admin/applications');
+      const response = await axios.get(`${API_BASE_URL}/admin/applications`);
       setAllApplications(response.data);
     } catch (error) {
       console.error('Error fetching applications:', error);
@@ -98,7 +99,7 @@ const AdminDashboard = () => {
 
   const toggleUserStatus = async (userId, currentStatus) => {
     try {
-      await axios.put(`http://localhost:5000/api/admin/users/${userId}`, {
+      await axios.put(`${API_BASE_URL}/admin/users/${userId}`, {
         is_active: !currentStatus
       });
       fetchAllUsers();

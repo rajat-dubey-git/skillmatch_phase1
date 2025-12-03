@@ -1,5 +1,6 @@
 import React from 'react';
 import { Card, Button } from 'react-bootstrap';
+import API_BASE_URL from '../api';
 
 const ResumeViewer = ({ resumeUrl, onDownload }) => {
   if (!resumeUrl) return null;
@@ -7,7 +8,7 @@ const ResumeViewer = ({ resumeUrl, onDownload }) => {
   const handleDownload = () => {
     // Extract filename from URL
     const filename = resumeUrl.split('/').pop();
-    window.open(`http://localhost:5000/api/uploads/${filename}`, '_blank');
+    window.open(`${API_BASE_URL}/uploads/${filename}`, '_blank');
   };
 
   return (

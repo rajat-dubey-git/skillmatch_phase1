@@ -4,6 +4,7 @@ import { Grid, Avatar, Card as MuiCard, CardContent as MuiCardContent, CardActio
 import { Box, Paper, Typography, Chip, Divider } from '@mui/material';
 import axios from 'axios';
 import { useNotify } from '../contexts/NotificationContext';
+import API_BASE_URL from '../api';
 
 const StudentDashboard = () => {
   const [profile, setProfile] = useState({});
@@ -22,7 +23,7 @@ const StudentDashboard = () => {
 
   const fetchProfile = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/student/profile');
+      const response = await axios.get(`${API_BASE_URL}/student/profile`);
       setProfile(response.data);
     } catch (error) {
       console.error('Error fetching profile:', error);
@@ -31,7 +32,7 @@ const StudentDashboard = () => {
 
   const fetchMyApplications = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/student/applications');
+      const res = await axios.get(`${API_BASE_URL}/student/applications`);
       setMyApplications(res.data);
       
       // Track which jobs have been applied to
@@ -44,7 +45,7 @@ const StudentDashboard = () => {
 
   const fetchRecommendedJobs = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/student/jobs/recommended');
+      const response = await axios.get(`${API_BASE_URL}/student/jobs/recommended`);
       setRecommendedJobs(response.data);
     } catch (error) {
       console.error('Error fetching jobs:', error);
@@ -56,7 +57,7 @@ const StudentDashboard = () => {
     const formData = new FormData(e.target);
     
     try {
-      await axios.put('http://localhost:5000/api/student/profile', {
+      await axios.put(`${API_BASE_URL}/student/profile`, {
         full_name: formData.get('full_name'),
         phone: formData.get('phone'),
         university: formData.get('university'),
@@ -88,7 +89,7 @@ const StudentDashboard = () => {
     }
 
     try {
-      const res = await axios.post('http://localhost:5000/api/student/resume', formData, {
+      const res = await axios.post(`${API_BASE_URL}/student/resume`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       
@@ -125,7 +126,7 @@ const StudentDashboard = () => {
   const applyForJob = async (jobId) => {
     try {
       setApplyingJobId(jobId);
-      await axios.post('http://localhost:5000/api/applications', {
+      await axios.post(`${API_BASE_URL}/applications`, {
         job_id: jobId,
         cover_letter: 'I am interested in this position.'
       });
