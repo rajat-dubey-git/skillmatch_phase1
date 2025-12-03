@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: skillmatch-app
+    env: python
+    region: us-ohio
+    plan: free
+    buildCommand: "cd frontend && npm install && npm run build && cd .. && pip install -r backend/requirements.txt"
+    startCommand: "cd backend && gunicorn --workers 2 --worker-class sync --timeout 30 --bind 0.0.0.0:$PORT app:app"
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: skillmatch-mysql
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    
+  - type: mysql
+    name: skillmatch-mysql
+    plan: free
+    region: us-ohio
+    version: "8"
