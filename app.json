@@ -1,0 +1,65 @@
+{
+  "name": "SkillMatch - AI-Powered Job Matching Platform",
+  "description": "An AI-driven platform that matches job seekers with opportunities and helps recruiters find ideal candidates",
+  "repository": "https://github.com/yourusername/skillmath-phase1",
+  "keywords": ["flask", "react", "job-matching", "ai", "machine-learning"],
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    },
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "env": {
+    "SECRET_KEY": {
+      "description": "Flask secret key - Generate with: python -c 'import os; print(os.urandom(24).hex())'",
+      "generator": "secret"
+    },
+    "JWT_SECRET_KEY": {
+      "description": "JWT secret key - Generate with: python -c 'import os; print(os.urandom(24).hex())'",
+      "generator": "secret"
+    },
+    "DB_USER": {
+      "description": "Database username",
+      "value": "skillmatch_user"
+    },
+    "DB_NAME": {
+      "description": "Database name",
+      "value": "skillmatch_db"
+    },
+    "SMTP_HOST": {
+      "description": "SMTP server address (e.g., smtp.gmail.com)",
+      "required": true
+    },
+    "SMTP_PORT": {
+      "description": "SMTP port (usually 587 for TLS)",
+      "value": "587"
+    },
+    "SMTP_USER": {
+      "description": "SMTP username/email",
+      "required": true
+    },
+    "SMTP_PASS": {
+      "description": "SMTP password or app-specific password",
+      "required": true
+    },
+    "SMTP_FROM": {
+      "description": "Email address to send from",
+      "value": "noreply@skillmatch.com"
+    },
+    "FLASK_ENV": {
+      "description": "Flask environment",
+      "value": "production"
+    }
+  },
+  "addons": [
+    {
+      "plan": "cleardb:ignite",
+      "as": "DATABASE"
+    }
+  ],
+  "scripts": {
+    "postdeploy": "python backend/seed.py"
+  }
+}
